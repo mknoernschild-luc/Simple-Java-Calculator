@@ -243,6 +243,32 @@ public class UI implements ActionListener {
 
       }
 
+      String shown = text.getText();
+      boolean operatorShown = shown.equals("+") || shown.equals("-")
+                           || shown.equals("*") || shown.equals("/");
+
+      if (checkNum == null && operatorShown) {
+         if (source == butAdd) {
+            calc.changeOperator(Calculator.BiOperatorModes.add);
+            text.setText(butAdd.getText());
+         }
+
+         if (source == butMinus) {
+            calc.changeOperator(Calculator.BiOperatorModes.minus);
+            text.setText(butMinus.getText());
+         }
+
+         if (source == butMultiply) {
+            calc.changeOperator(Calculator.BiOperatorModes.multiply);
+            text.setText(butMultiply.getText());
+         }
+
+         if (source == butDivide) {
+            calc.changeOperator(Calculator.BiOperatorModes.divide);
+            text.setText(butDivide.getText());
+         }
+      }
+
       if (checkNum != null || source == butCancel) {
          try {
             if (source == butAdd) {
