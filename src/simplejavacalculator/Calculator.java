@@ -15,6 +15,8 @@ import static java.lang.Double.NaN;
 import static java.lang.Math.log;
 import static java.lang.Math.log10;
 import static java.lang.Math.pow;
+import java.math.BigDecimal;
+import java.math.MathContext;
 
 public class Calculator {
 
@@ -47,6 +49,9 @@ public class Calculator {
             return num1 * num2;
         }
         if (mode.equals(BiOperatorModes.divide)) {
+            if (num2 == 0) {
+                throw new ArithmeticException("Cannot divide by zero"); 
+            }
             return num1 / num2;
         }
         if (mode.equals(BiOperatorModes.xpowerofy)) {
@@ -72,7 +77,26 @@ public class Calculator {
     }
 
     public Double calculateEqual(Double num) {
+        if (mode.equals(BiOperatorModes.normal)) {
+            return num;
+        }
         return calculateBi(BiOperatorModes.normal, num);
+    }
+
+    public void changeOperator(BiOperatorModes newMode) {
+        if (!mode.equals(BiOperatorModes.normal)) {
+            mode = newMode;
+        }
+    }
+
+    public static String format(double value) {
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            return "Error";
+        }
+        return BigDecimal.valueOf(value)
+                .round(new MathContext(12))
+                .stripTrailingZeros()
+                .toPlainString();
     }
 
     public Double reset() {
@@ -82,13 +106,15 @@ public class Calculator {
 
         return NaN;
     }
-
     
     public Double calculateMono(MonoOperatorModes newMode, Double num) {
         if (newMode.equals(MonoOperatorModes.square)) {
             return num * num;
         }
         if (newMode.equals(MonoOperatorModes.squareRoot)) {
+            if (num < 0) {
+                throw new ArithmeticException("Cannot take square root of a negative value"); 
+            }
             return Math.sqrt(num);
         }
         if (newMode.equals(MonoOperatorModes.oneDividedBy)) {
@@ -111,9 +137,21 @@ public class Calculator {
             return Math.tan(Math.toRadians(num));
         }
         if (newMode.equals(MonoOperatorModes.log)) {
+            if (num == 0) {
+                throw new ArithmeticException("Cannot take log of zero"); 
+            }
+            if (num < 0) {
+                throw new ArithmeticException("Cannot take log of a negative value"); 
+            }
             return log10(num);
         }
         if (newMode.equals(MonoOperatorModes.ln)) {
+            if (num == 0) {
+                throw new ArithmeticException("Cannot take natural log of zero"); 
+            }
+            if (num < 0) {
+                throw new ArithmeticException("Cannot take natural log of a negative value"); 
+            }
             return log(num);
         }
         if (newMode.equals(MonoOperatorModes.rate) ) {

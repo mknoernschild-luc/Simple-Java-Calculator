@@ -81,9 +81,9 @@ public class UI implements ActionListener {
       panelSub7 = new JPanel(new FlowLayout());
       panelSub8 = new JPanel(new FlowLayout());
       
-      font = new Font("Consolas",Font.PLAIN, 18);
+      font = new Font(Font.MONOSPACED,Font.PLAIN, 18);
       
-      text = new JTextArea(1, 30);
+      text = new JTextArea(1, 15);
       
       textFont = new Font("Consolas",Font.BOLD, 24);
       
@@ -243,70 +243,112 @@ public class UI implements ActionListener {
 
       }
 
-      if (checkNum != null || source == butCancel) {
+      String shown = text.getText();
+      boolean operatorShown = shown.equals("+") || shown.equals("-")
+                           || shown.equals("*") || shown.equals("/");
+
+      if (checkNum == null && operatorShown) {
          if (source == butAdd) {
-            writer(calc.calculateBi(Calculator.BiOperatorModes.add, reader()));
-            text.replaceSelection(butAdd.getText());
+            calc.changeOperator(Calculator.BiOperatorModes.add);
+            text.setText(butAdd.getText());
          }
 
          if (source == butMinus) {
-            writer(calc.calculateBi(Calculator.BiOperatorModes.minus, reader()));
-            text.replaceSelection(butMinus.getText());
+            calc.changeOperator(Calculator.BiOperatorModes.minus);
+            text.setText(butMinus.getText());
          }
 
          if (source == butMultiply) {
-            writer(calc.calculateBi(Calculator.BiOperatorModes.multiply, reader()));
-            text.replaceSelection(butMultiply.getText());
+            calc.changeOperator(Calculator.BiOperatorModes.multiply);
+            text.setText(butMultiply.getText());
          }
 
          if (source == butDivide) {
-            writer(calc.calculateBi(Calculator.BiOperatorModes.divide, reader()));
-            text.replaceSelection(butDivide.getText());
+            calc.changeOperator(Calculator.BiOperatorModes.divide);
+            text.setText(butDivide.getText());
          }
+      }
+
+      if (checkNum != null || source == butCancel) {
+         try {
+            if (source == butAdd) {
+               writer(calc.calculateBi(Calculator.BiOperatorModes.add, reader()));
+               text.replaceSelection(butAdd.getText());
+            }
+            if (source == butMinus) {
+               writer(calc.calculateBi(Calculator.BiOperatorModes.minus, reader()));
+               text.replaceSelection(butMinus.getText());
+            }
+
+            if (source == butMultiply) {
+               writer(calc.calculateBi(Calculator.BiOperatorModes.multiply, reader()));
+               text.replaceSelection(butMultiply.getText());
+            }
+
+            if (source == butDivide) {
+               writer(calc.calculateBi(Calculator.BiOperatorModes.divide, reader()));
+               text.replaceSelection(butDivide.getText());
+            }
          
-         if (source == butxpowerofy) {
-            writer(calc.calculateBi(Calculator.BiOperatorModes.xpowerofy, reader()));
+            if (source == butxpowerofy) {
+               writer(calc.calculateBi(Calculator.BiOperatorModes.xpowerofy, reader()));
+            }
+
+            if (source == butSquare) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.square, reader()));
+            }
+
+            if (source == butSquareRoot) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.squareRoot, reader()));
+            }
+
+            if (source == butOneDividedBy) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.oneDividedBy, reader()));
+            }
+
+            if (source == butCos) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.cos, reader()));
+            }
+
+            if (source == butSin) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.sin, reader()));
+            }
+
+            if (source == butTan) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.tan, reader()));
+            }
+            if (source == butlog) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.log, reader()));
+            }
+
+            if (source == butln) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.ln, reader())); 
+            }
+
+            if (source == butrate) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.rate, reader()));
+            }  
+
+            if (source == butabs) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.abs, reader()));
+            }
+
+            if (source == butEqual) {
+               writer(calc.calculateEqual(reader()));
+            }
+
+            if (source == butCancel) {
+               writer(calc.reset());
+            }
+
+            if (source == butBinary) {
+               parsetoBinary();
+            }
+
+         } catch (ArithmeticException ex) {
+            text.setText("Error: " +  ex.getMessage());
+            calc.reset();
          }
-
-         if (source == butSquare) {
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.square, reader()));
-         }
-
-         if (source == butSquareRoot)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.squareRoot, reader()));
-
-         if (source == butOneDividedBy)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.oneDividedBy, reader()));
-
-         if (source == butCos)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.cos, reader()));
-
-         if (source == butSin)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.sin, reader()));
-
-         if (source == butTan)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.tan, reader()));
-
-         if (source == butlog)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.log, reader()));
-
-         if (source == butln)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.ln, reader())); 
-
-         if (source == butrate)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.rate, reader()));
-
-         if (source == butabs)
-            writer(calc.calculateMono(Calculator.MonoOperatorModes.abs, reader()));
-
-         if (source == butEqual)
-            writer(calc.calculateEqual(reader()));
-
-         if (source == butCancel)
-            writer(calc.reset());
-
-         if (source == butBinary)
-            parsetoBinary();
       }
 
       text.selectAll();
@@ -333,7 +375,7 @@ public class UI implements ActionListener {
       if (Double.isNaN(num)) {
          text.setText("");
       } else {
-         text.setText(Double.toString(num));
+         text.setText(Calculator.format(num));
       }
    }
 }
