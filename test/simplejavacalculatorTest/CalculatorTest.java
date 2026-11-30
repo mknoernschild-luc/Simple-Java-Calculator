@@ -116,4 +116,47 @@ class CalculatorTest {
 		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.abs, 3.0));
 	}
 
+	@Test 
+	void divideByZeroThrows() {
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.divide, 5.0);
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateEqual(0.0));
+	}
+
+	@Test
+	void squareRootThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.squareRoot, -4.0));
+	}
+
+	@Test
+	void logOfZeroThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.log, 0.0));
+	}
+
+	@Test
+	void logOfNegValueThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.log, -1.0));
+	}
+
+	@Test
+	void lnOfZeroThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.ln, 0.0));
+	}
+
+	@Test
+	void lnOfNegValueThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.ln, -1.0));
+	}
+
 }
