@@ -21,34 +21,38 @@ package simplejavacalculator;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.GridLayout;
+import java.awt.Color;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import java.awt.Font;
+import java.awt.Dimension;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.BorderFactory;
 
 import java.awt.Image;
+import java.awt.Component;
+import java.awt.BorderLayout;
 import javax.swing.ImageIcon; 
 import java.io.*;
 
 public class UI implements ActionListener {
    
    private final JFrame frame;
+   private final JLabel title;
+   private final JLabel subtitle;
    
    private final JPanel panel;
    private final JPanel panelSub1;
-   private final JPanel panelSub2;
-   private final JPanel panelSub3;
-   private final JPanel panelSub4;
-   private final JPanel panelSub5;
-   private final JPanel panelSub6;
-   private final JPanel panelSub7;
-   private final JPanel panelSub8;
-   
-   private final JTextArea text;
+   private final JPanel keypad;
+   private final JPanel scientificKeys;
+
+   private final JTextField text;
    
    private final JButton but[], butAdd, butMinus, butMultiply, butDivide,
       butEqual, butCancel, butSquareRoot, butSquare, butOneDividedBy,
@@ -63,27 +67,38 @@ public class UI implements ActionListener {
    private final Font textFont;
    private ImageIcon image;
    private BufferedImageCustom imageReturn;
+
+   private static final Color OPERATOR_KEY = new Color(0xDEE9F7);
+   private static final Color ACTION_KEY   = new Color(0xFDE8D4);
+   private static final Color EQUALS_KEY   = new Color(0x2468C0);
+   private static final Color SCI_KEY = new Color(0xDEE9F7);
    
    public UI() throws IOException {
-      frame = new JFrame("Calculator PH");
-      
+      frame = new JFrame("Simple Java Calculator");
+      title = new JLabel("Simple Java Calculator");
+      title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+      title.setAlignmentX(Component.LEFT_ALIGNMENT);
+      subtitle = new JLabel("Standard and scientific calculations");
+      subtitle.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+      subtitle.setForeground(Color.GRAY);
+      subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
       imageReturn = new BufferedImageCustom();
       image = new ImageIcon(imageReturn.imageReturn());      
       
       panel = new JPanel();
       panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-      panelSub1 = new JPanel(new FlowLayout());
-      panelSub2 = new JPanel(new FlowLayout());
-      panelSub3 = new JPanel(new FlowLayout());
-      panelSub4 = new JPanel(new FlowLayout());
-      panelSub5 = new JPanel(new FlowLayout());
-      panelSub6 = new JPanel(new FlowLayout());
-      panelSub7 = new JPanel(new FlowLayout());
-      panelSub8 = new JPanel(new FlowLayout());
+      panel.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+      panelSub1 = new JPanel(new BorderLayout());
+
+      keypad = new JPanel(new GridLayout(5, 4, 8, 8));
+      keypad.setAlignmentX(Component.LEFT_ALIGNMENT);
+      scientificKeys = new JPanel(new GridLayout(2, 5, 8, 8));
+      scientificKeys.setAlignmentX(Component.LEFT_ALIGNMENT);
       
       font = new Font(Font.MONOSPACED,Font.PLAIN, 18);
       
-      text = new JTextArea(1, 15);
+      text = new JTextField(15);
       
       textFont = new Font("Consolas",Font.BOLD, 24);
       
@@ -115,7 +130,6 @@ public class UI implements ActionListener {
    }
    
    public void init() {      
-      frame.setSize(450, 450);
       frame.setLocationRelativeTo(null); 
       frame.setResizable(false);
       frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -123,6 +137,8 @@ public class UI implements ActionListener {
       
       text.setFont(textFont);
       text.setEditable(false);
+      text.setHorizontalAlignment(JTextField.RIGHT);
+      text.setBackground(Color.WHITE);
       
       for (int i = 0; i < 10; i++) {
          but[i].setFont(font);
@@ -145,57 +161,52 @@ public class UI implements ActionListener {
       butabs.setFont(font);
       butCancel.setFont(font);
       butBinary.setFont(font); 
-      
-      panel.add(Box.createHorizontalStrut(100));
-      panelSub1.add(text);
+
+      styleKey(but[7], Color.WHITE, Color.BLACK);
+      styleKey(butAdd, OPERATOR_KEY, Color.BLACK);
+      styleKey(butMinus, OPERATOR_KEY, Color.BLACK);
+      styleKey(butDivide, OPERATOR_KEY, Color.BLACK);
+      styleKey(butMultiply, OPERATOR_KEY, Color.BLACK);
+      styleKey(butCancel, ACTION_KEY, Color.BLACK);
+      styleKey(butrate, ACTION_KEY, Color.BLACK); 
+      styleKey(butBinary, ACTION_KEY, Color.BLACK);
+      styleKey(butEqual, EQUALS_KEY, Color.WHITE);
+      styleKey(butSquare, SCI_KEY, Color.BLACK);
+      styleKey(butSquareRoot, SCI_KEY, Color.BLACK);
+      styleKey(butOneDividedBy, SCI_KEY, Color.BLACK);
+      styleKey(butxpowerofy, SCI_KEY, Color.BLACK);
+      styleKey(butabs, SCI_KEY, Color.BLACK);
+      styleKey(butCos, SCI_KEY, Color.BLACK);
+      styleKey(butSin, SCI_KEY, Color.BLACK);
+      styleKey(butTan, SCI_KEY, Color.BLACK);
+      styleKey(butlog, SCI_KEY, Color.BLACK);
+      styleKey(butln, OPERATOR_KEY, Color.BLACK);
+
+      for (int i = 0; i < 10; i++) {
+         styleKey(but[i], Color.WHITE, Color.BLACK);
+      }
+
+      panel.add(title);
+      panel.add(Box.createVerticalStrut(4));
+      panel.add(subtitle);
+      panel.add(Box.createVerticalStrut(12));
+      panelSub1.add(text, BorderLayout.CENTER);
       panel.add(panelSub1);
-      
-      panelSub2.add(but[1]);
-      panelSub2.add(but[2]);
-      panelSub2.add(but[3]);
-      panelSub2.add(Box.createHorizontalStrut(15));
-      panelSub2.add(butAdd);
-      panelSub2.add(butMinus);
-      panel.add(panelSub2);
-      
-      panelSub3.add(but[4]);
-      panelSub3.add(but[5]);
-      panelSub3.add(but[6]);
-      panelSub3.add(Box.createHorizontalStrut(15));
-      panelSub3.add(butMultiply);
-      panelSub3.add(butDivide);      
-      panel.add(panelSub3);
-      
-      panelSub4.add(but[7]);
-      panelSub4.add(but[8]);
-      panelSub4.add(but[9]);
-      panelSub4.add(Box.createHorizontalStrut(15));
-      panelSub4.add(butEqual);
-      panelSub4.add(butCancel);
-      panel.add(panelSub4);
-      
-      panelSub5.add(Box.createHorizontalStrut(92));
-      panelSub5.add(but[0]);
-      panelSub5.add(butln); 
-      panelSub5.add(Box.createHorizontalStrut(210));
-      panel.add(panelSub5);
-      
-      panelSub6.add(butSquare);
-      panelSub6.add(butSquareRoot);
-      panelSub6.add(butOneDividedBy);
-      panelSub6.add(butxpowerofy);
-      panel.add(panelSub6);
-      
-      panelSub7.add(butCos);
-      panelSub7.add(butSin);
-      panelSub7.add(butTan);
-      panel.add(panelSub7);
-      
-      panelSub8.add(butlog);
-      panelSub8.add(butrate);
-      panelSub8.add(butabs);
-      panelSub8.add(butBinary);
-      panel.add(panelSub8);
+      panel.add(Box.createVerticalStrut(10));
+      panel.add(keypad);
+      panel.add(Box.createVerticalStrut(12));
+      panel.add(scientificKeys);
+
+      keypad.add(butCancel);  keypad.add(new JLabel()); keypad.add(butrate);   keypad.add(butDivide);
+      keypad.add(but[7]);     keypad.add(but[8]);       keypad.add(but[9]);    keypad.add(butMultiply);
+      keypad.add(but[4]);     keypad.add(but[5]);       keypad.add(but[6]);    keypad.add(butMinus);
+      keypad.add(but[1]);     keypad.add(but[2]);       keypad.add(but[3]);    keypad.add(butAdd);
+      keypad.add(but[0]);     keypad.add(new JLabel()); keypad.add(butBinary); keypad.add(butEqual); 
+
+      scientificKeys.add(butSquare); scientificKeys.add(butSquareRoot); scientificKeys.add(butOneDividedBy);
+      scientificKeys.add(butxpowerofy); scientificKeys.add(butabs);
+      scientificKeys.add(butCos); scientificKeys.add(butSin); scientificKeys.add(butTan);
+      scientificKeys.add(butlog); scientificKeys.add(butln);
       
       for (int i = 0; i < 10; i++) {
          but[i].addActionListener(this);
@@ -221,8 +232,10 @@ public class UI implements ActionListener {
       butCancel.addActionListener(this);
       
       frame.add(panel);
+      frame.pack();
       frame.setVisible(true);
    }
+
 
    @Override
    public void actionPerformed(ActionEvent e) {
@@ -360,6 +373,16 @@ public class UI implements ActionListener {
       } catch (NumberFormatException ex) {
          System.err.println("Error while parse to binary." + ex.toString());
       }
+   }
+
+   private void styleKey(JButton key, Color background, Color foreground) {
+   // set background, foreground, setOpaque, setFocusPainted, border
+      key.setBackground(background);
+      key.setForeground(foreground);
+      key.setOpaque(true);
+      key.setFocusPainted(false);
+      key.setBorder(BorderFactory.createLineBorder(new Color(0xD3DBE6)));
+      key.setPreferredSize(new Dimension(100, 54));
    }
    
    public Double reader() {
