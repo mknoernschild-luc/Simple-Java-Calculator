@@ -15,6 +15,8 @@ import static java.lang.Double.NaN;
 import static java.lang.Math.log;
 import static java.lang.Math.log10;
 import static java.lang.Math.pow;
+import java.math.BigDecimal;
+import java.math.MathContext;
 
 public class Calculator {
 
@@ -85,6 +87,16 @@ public class Calculator {
         if (!mode.equals(BiOperatorModes.normal)) {
             mode = newMode;
         }
+    }
+
+    public static String format(double value) {
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            return "Error";
+        }
+        return BigDecimal.valueOf(value)
+                .round(new MathContext(12))
+                .stripTrailingZeros()
+                .toPlainString();
     }
 
     public Double reset() {

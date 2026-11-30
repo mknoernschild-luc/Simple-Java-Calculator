@@ -175,4 +175,23 @@ class CalculatorTest {
 		Assertions.assertEquals(5.0, calculator.calculateEqual(4.0));
 	}
 
+	@Test 
+	void formatWholeNumberWithoutDecimal() {
+		Assertions.assertEquals("5", Calculator.format(5.0));
+	}
+
+	@Test 
+	void formatDouble() {
+			Assertions.assertEquals("2.5", Calculator.format(2.5));
+	}
+
+	@Test 
+	void formatNegativeTest() {
+		Assertions.assertEquals("-12", Calculator.format(-12.0));
+	}
+	@Test 
+	void formatDoubleAddTest() {
+		Assertions.assertEquals("0.3", Calculator.format(0.1 + 0.2));
+	}
+
 }

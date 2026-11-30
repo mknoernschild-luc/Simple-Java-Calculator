@@ -375,7 +375,7 @@ public class UI implements ActionListener {
       if (Double.isNaN(num)) {
          text.setText("");
       } else {
-         text.setText(Double.toString(num));
+         text.setText(Calculator.format(num));
       }
    }
 }
