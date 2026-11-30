@@ -159,4 +159,20 @@ class CalculatorTest {
 				() -> calculator.calculateMono(Calculator.MonoOperatorModes.ln, -1.0));
 	}
 
+	@Test 
+	void equalsTwiceKeepsResult() {
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.add, 2.0);
+		calculator.calculateEqual(3.0);
+		Assertions.assertEquals(5.0, calculator.calculateEqual(5.0));
+	}
+
+	@Test 
+	void changingOperatorBeforeEquals() {
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.add, 9.0);
+		calculator.changeOperator(Calculator.BiOperatorModes.minus);
+		Assertions.assertEquals(5.0, calculator.calculateEqual(4.0));
+	}
+
 }

@@ -75,7 +75,16 @@ public class Calculator {
     }
 
     public Double calculateEqual(Double num) {
+        if (mode.equals(BiOperatorModes.normal)) {
+            return num;
+        }
         return calculateBi(BiOperatorModes.normal, num);
+    }
+
+    public void changeOperator(BiOperatorModes newMode) {
+        if (!mode.equals(BiOperatorModes.normal)) {
+            mode = newMode;
+        }
     }
 
     public Double reset() {
