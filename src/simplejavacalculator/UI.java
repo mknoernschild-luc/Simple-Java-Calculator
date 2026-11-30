@@ -81,9 +81,9 @@ public class UI implements ActionListener {
       panelSub7 = new JPanel(new FlowLayout());
       panelSub8 = new JPanel(new FlowLayout());
       
-      font = new Font("Consolas",Font.PLAIN, 18);
+      font = new Font(Font.MONOSPACED,Font.PLAIN, 18);
       
-      text = new JTextArea(1, 30);
+      text = new JTextArea(1, 15);
       
       textFont = new Font("Consolas",Font.BOLD, 24);
       
