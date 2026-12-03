@@ -116,6 +116,14 @@ class CalculatorTest {
 		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.abs, 3.0));
 	}
 
+	@Test
+	void CalculateMonoNegateTest() {
+    	Calculator calculator = new Calculator();
+    	Assertions.assertEquals(-5.0, calculator.calculateMono(Calculator.MonoOperatorModes.negate, 5.0));
+		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.negate, -3.0));
+	}
+
+
 	@Test 
 	void divideByZeroThrows() {
 		Calculator calculator = new Calculator();

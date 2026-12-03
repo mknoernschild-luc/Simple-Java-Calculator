@@ -46,6 +46,7 @@ public class UI implements ActionListener {
    private final JFrame frame;
    private final JLabel title;
    private final JLabel subtitle;
+   private final JLabel status;
    
    private final JPanel panel;
    private final JPanel panelSub1;
@@ -56,7 +57,8 @@ public class UI implements ActionListener {
    
    private final JButton but[], butAdd, butMinus, butMultiply, butDivide,
       butEqual, butCancel, butSquareRoot, butSquare, butOneDividedBy,
-      butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, butBinary, butln;
+      butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, 
+      butBinary, butln, butDecimal, butSign;
    private final Calculator calc;
    
    private final String[] buttonValue = {"0", "1", "2", "3", "4", "5", "6",
@@ -82,6 +84,10 @@ public class UI implements ActionListener {
       subtitle.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
       subtitle.setForeground(Color.GRAY);
       subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+      status = new JLabel();
+      status.setHorizontalAlignment(JLabel.LEFT);
+      status.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+      status.setForeground(Color.GRAY);
 
       imageReturn = new BufferedImageCustom();
       image = new ImageIcon(imageReturn.imageReturn());      
@@ -123,7 +129,9 @@ public class UI implements ActionListener {
       butrate = new JButton("x%");      
       butabs = new JButton("abs(x)");      
       butCancel = new JButton("C");      
-      butBinary = new JButton("Bin");      
+      butBinary = new JButton("Bin"); 
+      butDecimal = new JButton("."); 
+      butSign = new JButton("+/-");
       
       calc = new Calculator();
       
@@ -160,9 +168,12 @@ public class UI implements ActionListener {
       butrate.setFont(font);
       butabs.setFont(font);
       butCancel.setFont(font);
-      butBinary.setFont(font); 
+      butBinary.setFont(font);
+      butSign.setFont(font);
+      butDecimal.setFont(font);
 
       styleKey(but[7], Color.WHITE, Color.BLACK);
+      styleKey(butDecimal, Color.WHITE, Color.BLACK);
       styleKey(butAdd, OPERATOR_KEY, Color.BLACK);
       styleKey(butMinus, OPERATOR_KEY, Color.BLACK);
       styleKey(butDivide, OPERATOR_KEY, Color.BLACK);
@@ -170,6 +181,7 @@ public class UI implements ActionListener {
       styleKey(butCancel, ACTION_KEY, Color.BLACK);
       styleKey(butrate, ACTION_KEY, Color.BLACK); 
       styleKey(butBinary, ACTION_KEY, Color.BLACK);
+      styleKey(butSign, ACTION_KEY, Color.BLACK);
       styleKey(butEqual, EQUALS_KEY, Color.WHITE);
       styleKey(butSquare, SCI_KEY, Color.BLACK);
       styleKey(butSquareRoot, SCI_KEY, Color.BLACK);
@@ -191,17 +203,18 @@ public class UI implements ActionListener {
       panel.add(subtitle);
       panel.add(Box.createVerticalStrut(12));
       panelSub1.add(text, BorderLayout.CENTER);
+      panelSub1.add(status, BorderLayout.SOUTH);
       panel.add(panelSub1);
       panel.add(Box.createVerticalStrut(10));
       panel.add(keypad);
       panel.add(Box.createVerticalStrut(12));
       panel.add(scientificKeys);
 
-      keypad.add(butCancel);  keypad.add(new JLabel()); keypad.add(butrate);   keypad.add(butDivide);
+      keypad.add(butCancel);  keypad.add(butSign); keypad.add(butrate);   keypad.add(butDivide);
       keypad.add(but[7]);     keypad.add(but[8]);       keypad.add(but[9]);    keypad.add(butMultiply);
       keypad.add(but[4]);     keypad.add(but[5]);       keypad.add(but[6]);    keypad.add(butMinus);
       keypad.add(but[1]);     keypad.add(but[2]);       keypad.add(but[3]);    keypad.add(butAdd);
-      keypad.add(but[0]);     keypad.add(new JLabel()); keypad.add(butBinary); keypad.add(butEqual); 
+      keypad.add(but[0]);     keypad.add(butDecimal); keypad.add(butBinary); keypad.add(butEqual); 
 
       scientificKeys.add(butSquare); scientificKeys.add(butSquareRoot); scientificKeys.add(butOneDividedBy);
       scientificKeys.add(butxpowerofy); scientificKeys.add(butabs);
@@ -227,6 +240,8 @@ public class UI implements ActionListener {
       butrate.addActionListener(this);
       butabs.addActionListener(this);
       butBinary.addActionListener(this);
+      butDecimal.addActionListener(this);
+      butSign.addActionListener(this);
       
       butEqual.addActionListener(this);
       butCancel.addActionListener(this);
@@ -239,6 +254,9 @@ public class UI implements ActionListener {
 
    @Override
    public void actionPerformed(ActionEvent e) {
+      status.setText("Ready");
+      status.setForeground(Color.GRAY);
+      
       final Object source = e.getSource();
       Double checkNum = null;
 
@@ -247,6 +265,14 @@ public class UI implements ActionListener {
             text.replaceSelection(buttonValue[i]);
             return;
          }
+      }
+
+      if (source == butDecimal) {
+         // only add if the display doesn't already have one or if the whole display is selected
+         if (text.getSelectedText() != null || !text.getText().contains(".")) {
+            text.replaceSelection(".");
+         }
+      return;
       }
 
     
@@ -315,6 +341,10 @@ public class UI implements ActionListener {
                writer(calc.calculateMono(Calculator.MonoOperatorModes.squareRoot, reader()));
             }
 
+            if (source == butSign) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.negate, reader()));
+            }
+
             if (source == butOneDividedBy) {
                writer(calc.calculateMono(Calculator.MonoOperatorModes.oneDividedBy, reader()));
             }
@@ -359,7 +389,9 @@ public class UI implements ActionListener {
             }
 
          } catch (ArithmeticException ex) {
-            text.setText("Error: " +  ex.getMessage());
+            text.setText("Error");
+            status.setText(ex.getMessage());
+            status.setForeground(Color.RED);
             calc.reset();
          }
       }
