@@ -65,9 +65,9 @@ public class UI implements ActionListener {
    private final JTextField text;
    
    private final JButton but[], butAdd, butMinus, butMultiply, butDivide,
-      butEqual, butCancel, butSquareRoot, butSquare, butOneDividedBy,
+      butEqual, butCancel, butSquareRoot, butSquare, butCube, butOneDividedBy,
       butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, 
-      butBinary, butln, butDecimal, butSign;
+      butBinary, butln, butDecimal, butSign, butFactorial;
    private final Calculator calc;
    
    private final String[] buttonValue = {"0", "1", "2", "3", "4", "5", "6",
@@ -127,7 +127,8 @@ public class UI implements ActionListener {
       butDivide = new JButton("/");      
       butEqual = new JButton("=");      
       butSquareRoot = new JButton("sqrt");      
-      butSquare = new JButton("x*x");      
+      butSquare = new JButton("x*x"); 
+      butCube = new JButton("x^3");     
       butOneDividedBy = new JButton("1/x");      
       butCos = new JButton("Cos");      
       butSin = new JButton("Sin");      
@@ -141,6 +142,7 @@ public class UI implements ActionListener {
       butBinary = new JButton("Bin"); 
       butDecimal = new JButton("."); 
       butSign = new JButton("+/-");
+      butFactorial = new JButton("x!");
       
       calc = new Calculator();
       
@@ -167,6 +169,7 @@ public class UI implements ActionListener {
       butEqual.setFont(font);
       butSquareRoot.setFont(font);
       butSquare.setFont(font);
+      butCube.setFont(font);
       butOneDividedBy.setFont(font);
       butCos.setFont(font);
       butSin.setFont(font);
@@ -180,6 +183,7 @@ public class UI implements ActionListener {
       butBinary.setFont(font);
       butSign.setFont(font);
       butDecimal.setFont(font);
+      butFactorial.setFont(font);
 
       styleKey(but[7], Color.WHITE, Color.BLACK);
       styleKey(butDecimal, Color.WHITE, Color.BLACK);
@@ -193,6 +197,7 @@ public class UI implements ActionListener {
       styleKey(butSign, ACTION_KEY, Color.BLACK);
       styleKey(butEqual, EQUALS_KEY, Color.WHITE);
       styleKey(butSquare, SCI_KEY, Color.BLACK);
+      styleKey(butCube, SCI_KEY, Color.BLACK);
       styleKey(butSquareRoot, SCI_KEY, Color.BLACK);
       styleKey(butOneDividedBy, SCI_KEY, Color.BLACK);
       styleKey(butxpowerofy, SCI_KEY, Color.BLACK);
@@ -202,6 +207,7 @@ public class UI implements ActionListener {
       styleKey(butTan, SCI_KEY, Color.BLACK);
       styleKey(butlog, SCI_KEY, Color.BLACK);
       styleKey(butln, OPERATOR_KEY, Color.BLACK);
+      styleKey(butFactorial, SCI_KEY, Color.BLACK);
 
       butSquareRoot.setToolTipText("Square root (number must be 0 or more)");
       butSin.setToolTipText("Sine (angle in degrees)");
@@ -210,12 +216,14 @@ public class UI implements ActionListener {
       butln.setToolTipText("Natural logarithm (number must be greater than 0)");
       butlog.setToolTipText("Base-10 logarithm (number must be greater than 0)");
       butSquare.setToolTipText("Square (number must be 0 or more)");
+      butCube.setToolTipText("Cube (number must be 0 or more)");
       butxpowerofy.setToolTipText("Raise x to the power of y");
       butBinary.setToolTipText("Convert to binary");
       butrate.setToolTipText("Percentage");
       butabs.setToolTipText("Absolute value");
       butSign.setToolTipText("Change sign");
       butDecimal.setToolTipText("Decimal point");
+      butFactorial.setToolTipText("Factorial");
 
 
       for (int i = 0; i < 10; i++) {
@@ -240,11 +248,11 @@ public class UI implements ActionListener {
       keypad.add(but[1]);     keypad.add(but[2]);       keypad.add(but[3]);    keypad.add(butAdd);
       keypad.add(but[0]);     keypad.add(butDecimal); keypad.add(butBinary); keypad.add(butEqual); 
 
-      scientificKeys.add(butSquare); scientificKeys.add(butSquareRoot); scientificKeys.add(butOneDividedBy);
+      scientificKeys.add(butSquare); scientificKeys.add(butCube); scientificKeys.add(butSquareRoot); scientificKeys.add(butOneDividedBy);
       scientificKeys.add(butxpowerofy); scientificKeys.add(butabs);
       scientificKeys.add(butCos); scientificKeys.add(butSin); scientificKeys.add(butTan);
-      scientificKeys.add(butlog); scientificKeys.add(butln);
-      
+      scientificKeys.add(butlog); scientificKeys.add(butln); scientificKeys.add(butFactorial);
+
       for (int i = 0; i < 10; i++) {
          but[i].addActionListener(this);
       }      
@@ -253,6 +261,7 @@ public class UI implements ActionListener {
       butMultiply.addActionListener(this);
       butDivide.addActionListener(this);
       butSquare.addActionListener(this);
+      butCube.addActionListener(this);
       butSquareRoot.addActionListener(this);
       butOneDividedBy.addActionListener(this);
       butCos.addActionListener(this);
@@ -266,6 +275,7 @@ public class UI implements ActionListener {
       butBinary.addActionListener(this);
       butDecimal.addActionListener(this);
       butSign.addActionListener(this);
+      butFactorial.addActionListener(this);
       
       butEqual.addActionListener(this);
       butCancel.addActionListener(this);
@@ -385,6 +395,11 @@ public class UI implements ActionListener {
             if (source == butSquare) {
                writer(calc.calculateMono(Calculator.MonoOperatorModes.square, reader()));
             }
+            
+
+            if (source == butCube) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.cube, reader()));
+            }
 
             if (source == butSquareRoot) {
                writer(calc.calculateMono(Calculator.MonoOperatorModes.squareRoot, reader()));
@@ -435,6 +450,9 @@ public class UI implements ActionListener {
 
             if (source == butBinary) {
                parsetoBinary();
+            }
+            if (source == butFactorial) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.factorial, reader()));
             }
 
          } catch (ArithmeticException ex) {

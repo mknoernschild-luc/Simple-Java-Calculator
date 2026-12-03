@@ -25,7 +25,7 @@ public class Calculator {
     }
 
     public enum MonoOperatorModes {
-        square, squareRoot, oneDividedBy, cos, sin, tan, log, rate, abs, ln, negate,
+        square, squareRoot, oneDividedBy, cos, sin, tan, log, rate, abs, ln, negate, cube, factorial,
     }
 
     private Double num1, num2;
@@ -111,6 +111,9 @@ public class Calculator {
         if (newMode.equals(MonoOperatorModes.square)) {
             return num * num;
         }
+        if (newMode.equals(MonoOperatorModes.cube)) {
+            return num * num * num;
+        }
         if (newMode.equals(MonoOperatorModes.squareRoot)) {
             if (num < 0) {
                 throw new ArithmeticException("Cannot take square root of a negative value"); 
@@ -162,6 +165,19 @@ public class Calculator {
         }
         if (newMode.equals(MonoOperatorModes.abs)){
             return Math.abs(num);
+        }
+        if (newMode.equals(MonoOperatorModes.factorial)) {
+            if (num < 0) {
+                throw new ArithmeticException("Cannot take factorial of a negative value"); 
+            }
+            if (num != Math.floor(num)) {
+                throw new ArithmeticException("Cannot take factorial of a non-integer value"); 
+            }
+            double result = 1;
+            for (int i = 1; i <= num; i++) {
+                result *= i;
+            }
+            return result;
         }
 
         // never reach

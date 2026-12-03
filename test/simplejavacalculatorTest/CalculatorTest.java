@@ -3,6 +3,8 @@ package simplejavacalculatorTest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import static java.lang.Double.NaN;
+
+import java.beans.Transient;
 import java.lang.Math;
 
 
@@ -65,6 +67,12 @@ class CalculatorTest {
 	void CalculateMonoSquareTest() {
 		Calculator calculator = new Calculator();
 		Assertions.assertEquals(9.0, calculator.calculateMono(Calculator.MonoOperatorModes.square, 3.0));
+	}
+
+	@Test
+	void CalculateMonoCubeTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(27.0, calculator.calculateMono(Calculator.MonoOperatorModes.cube, 3.0));
 	}
 	
 	@Test
@@ -165,6 +173,27 @@ class CalculatorTest {
 		Calculator calculator = new Calculator();
 		Assertions.assertThrows(ArithmeticException.class,
 				() -> calculator.calculateMono(Calculator.MonoOperatorModes.ln, -1.0));
+	}
+
+	@Test
+	void factorialOfNegValueThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.factorial, -1.0));
+	}
+	
+	@Test
+	void factorialOfNonIntegerThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.factorial, 3.5));
+	}
+
+	@Test
+	void factorialOfLargeValueThrows() {
+		Calculator calculator = new Calculator();
+		Assertions.assertThrows(ArithmeticException.class,
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.factorial, 21.0));
 	}
 
 	@Test 
