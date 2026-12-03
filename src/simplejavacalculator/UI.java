@@ -23,12 +23,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.GridLayout;
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
 import java.awt.Font;
 import java.awt.Dimension;
 import javax.swing.Box;
@@ -193,6 +196,21 @@ public class UI implements ActionListener {
       styleKey(butTan, SCI_KEY, Color.BLACK);
       styleKey(butlog, SCI_KEY, Color.BLACK);
       styleKey(butln, OPERATOR_KEY, Color.BLACK);
+
+      butSquareRoot.setToolTipText("Square root (number must be 0 or more)");
+      butSin.setToolTipText("Sine (angle in degrees)");
+      butCos.setToolTipText("Cosine (angle in degrees)");
+      butTan.setToolTipText("Tangent (angle in degrees)");
+      butln.setToolTipText("Natural logarithm (number must be greater than 0)");
+      butlog.setToolTipText("Base-10 logarithm (number must be greater than 0)");
+      butSquare.setToolTipText("Square (number must be 0 or more)");
+      butxpowerofy.setToolTipText("Raise x to the power of y");
+      butBinary.setToolTipText("Convert to binary");
+      butrate.setToolTipText("Percentage");
+      butabs.setToolTipText("Absolute value");
+      butSign.setToolTipText("Change sign");
+      butDecimal.setToolTipText("Decimal point");
+
 
       for (int i = 0; i < 10; i++) {
          styleKey(but[i], Color.WHITE, Color.BLACK);
@@ -415,6 +433,23 @@ public class UI implements ActionListener {
       key.setFocusPainted(false);
       key.setBorder(BorderFactory.createLineBorder(new Color(0xD3DBE6)));
       key.setPreferredSize(new Dimension(100, 54));
+
+      Color hover = new Color(
+      Math.max(background.getRed() - 20, 0),
+      Math.max(background.getGreen() - 20, 0),
+      Math.max(background.getBlue() - 20, 0));
+
+      key.addMouseListener(new MouseAdapter() {
+         @Override
+         public void mouseEntered(MouseEvent e) {
+            key.setBackground(hover);
+         }
+
+         @Override
+         public void mouseExited(MouseEvent e) {
+            key.setBackground(background);
+         }
+   });
    }
    
    public Double reader() {
