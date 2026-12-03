@@ -25,7 +25,7 @@ public class Calculator {
     }
 
     public enum MonoOperatorModes {
-        square, squareRoot, oneDividedBy, cos, sin, tan, log, rate, abs, ln,
+        square, squareRoot, oneDividedBy, cos, sin, tan, log, rate, abs, ln, negate,
     }
 
     private Double num1, num2;
@@ -116,6 +116,9 @@ public class Calculator {
                 throw new ArithmeticException("Cannot take square root of a negative value"); 
             }
             return Math.sqrt(num);
+        }
+        if (newMode.equals(MonoOperatorModes.negate)) {
+            return -num;
         }
         if (newMode.equals(MonoOperatorModes.oneDividedBy)) {
             return 1 / num;

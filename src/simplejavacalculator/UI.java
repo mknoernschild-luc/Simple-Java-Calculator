@@ -56,7 +56,8 @@ public class UI implements ActionListener {
    
    private final JButton but[], butAdd, butMinus, butMultiply, butDivide,
       butEqual, butCancel, butSquareRoot, butSquare, butOneDividedBy,
-      butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, butBinary, butln, butDecimal;
+      butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, 
+      butBinary, butln, butDecimal, butSign;
    private final Calculator calc;
    
    private final String[] buttonValue = {"0", "1", "2", "3", "4", "5", "6",
@@ -124,7 +125,8 @@ public class UI implements ActionListener {
       butabs = new JButton("abs(x)");      
       butCancel = new JButton("C");      
       butBinary = new JButton("Bin"); 
-      butDecimal = new JButton(".");    
+      butDecimal = new JButton("."); 
+      butSign = new JButton("+/-");
       
       calc = new Calculator();
       
@@ -161,7 +163,9 @@ public class UI implements ActionListener {
       butrate.setFont(font);
       butabs.setFont(font);
       butCancel.setFont(font);
-      butBinary.setFont(font); 
+      butBinary.setFont(font);
+      butSign.setFont(font);
+      butDecimal.setFont(font);
 
       styleKey(but[7], Color.WHITE, Color.BLACK);
       styleKey(butDecimal, Color.WHITE, Color.BLACK);
@@ -172,6 +176,7 @@ public class UI implements ActionListener {
       styleKey(butCancel, ACTION_KEY, Color.BLACK);
       styleKey(butrate, ACTION_KEY, Color.BLACK); 
       styleKey(butBinary, ACTION_KEY, Color.BLACK);
+      styleKey(butSign, ACTION_KEY, Color.BLACK);
       styleKey(butEqual, EQUALS_KEY, Color.WHITE);
       styleKey(butSquare, SCI_KEY, Color.BLACK);
       styleKey(butSquareRoot, SCI_KEY, Color.BLACK);
@@ -199,7 +204,7 @@ public class UI implements ActionListener {
       panel.add(Box.createVerticalStrut(12));
       panel.add(scientificKeys);
 
-      keypad.add(butCancel);  keypad.add(new JLabel()); keypad.add(butrate);   keypad.add(butDivide);
+      keypad.add(butCancel);  keypad.add(butSign); keypad.add(butrate);   keypad.add(butDivide);
       keypad.add(but[7]);     keypad.add(but[8]);       keypad.add(but[9]);    keypad.add(butMultiply);
       keypad.add(but[4]);     keypad.add(but[5]);       keypad.add(but[6]);    keypad.add(butMinus);
       keypad.add(but[1]);     keypad.add(but[2]);       keypad.add(but[3]);    keypad.add(butAdd);
@@ -230,6 +235,7 @@ public class UI implements ActionListener {
       butabs.addActionListener(this);
       butBinary.addActionListener(this);
       butDecimal.addActionListener(this);
+      butSign.addActionListener(this);
       
       butEqual.addActionListener(this);
       butCancel.addActionListener(this);
@@ -324,6 +330,10 @@ public class UI implements ActionListener {
 
             if (source == butSquareRoot) {
                writer(calc.calculateMono(Calculator.MonoOperatorModes.squareRoot, reader()));
+            }
+
+            if (source == butSign) {
+               writer(calc.calculateMono(Calculator.MonoOperatorModes.negate, reader()));
             }
 
             if (source == butOneDividedBy) {
