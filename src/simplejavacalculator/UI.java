@@ -46,6 +46,7 @@ public class UI implements ActionListener {
    private final JFrame frame;
    private final JLabel title;
    private final JLabel subtitle;
+   private final JLabel status;
    
    private final JPanel panel;
    private final JPanel panelSub1;
@@ -83,6 +84,10 @@ public class UI implements ActionListener {
       subtitle.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
       subtitle.setForeground(Color.GRAY);
       subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+      status = new JLabel();
+      status.setHorizontalAlignment(JLabel.LEFT);
+      status.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+      status.setForeground(Color.GRAY);
 
       imageReturn = new BufferedImageCustom();
       image = new ImageIcon(imageReturn.imageReturn());      
@@ -198,6 +203,7 @@ public class UI implements ActionListener {
       panel.add(subtitle);
       panel.add(Box.createVerticalStrut(12));
       panelSub1.add(text, BorderLayout.CENTER);
+      panelSub1.add(status, BorderLayout.SOUTH);
       panel.add(panelSub1);
       panel.add(Box.createVerticalStrut(10));
       panel.add(keypad);
@@ -248,6 +254,9 @@ public class UI implements ActionListener {
 
    @Override
    public void actionPerformed(ActionEvent e) {
+      status.setText("Ready");
+      status.setForeground(Color.GRAY);
+      
       final Object source = e.getSource();
       Double checkNum = null;
 
@@ -380,7 +389,9 @@ public class UI implements ActionListener {
             }
 
          } catch (ArithmeticException ex) {
-            text.setText("Error: " +  ex.getMessage());
+            text.setText("Error");
+            status.setText(ex.getMessage());
+            status.setForeground(Color.RED);
             calc.reset();
          }
       }
