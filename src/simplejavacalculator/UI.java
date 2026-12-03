@@ -56,7 +56,7 @@ public class UI implements ActionListener {
    
    private final JButton but[], butAdd, butMinus, butMultiply, butDivide,
       butEqual, butCancel, butSquareRoot, butSquare, butOneDividedBy,
-      butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, butBinary, butln;
+      butCos, butSin, butTan, butxpowerofy, butlog, butrate, butabs, butBinary, butln, butDecimal;
    private final Calculator calc;
    
    private final String[] buttonValue = {"0", "1", "2", "3", "4", "5", "6",
@@ -123,7 +123,8 @@ public class UI implements ActionListener {
       butrate = new JButton("x%");      
       butabs = new JButton("abs(x)");      
       butCancel = new JButton("C");      
-      butBinary = new JButton("Bin");      
+      butBinary = new JButton("Bin"); 
+      butDecimal = new JButton(".");    
       
       calc = new Calculator();
       
@@ -163,6 +164,7 @@ public class UI implements ActionListener {
       butBinary.setFont(font); 
 
       styleKey(but[7], Color.WHITE, Color.BLACK);
+      styleKey(butDecimal, Color.WHITE, Color.BLACK);
       styleKey(butAdd, OPERATOR_KEY, Color.BLACK);
       styleKey(butMinus, OPERATOR_KEY, Color.BLACK);
       styleKey(butDivide, OPERATOR_KEY, Color.BLACK);
@@ -201,7 +203,7 @@ public class UI implements ActionListener {
       keypad.add(but[7]);     keypad.add(but[8]);       keypad.add(but[9]);    keypad.add(butMultiply);
       keypad.add(but[4]);     keypad.add(but[5]);       keypad.add(but[6]);    keypad.add(butMinus);
       keypad.add(but[1]);     keypad.add(but[2]);       keypad.add(but[3]);    keypad.add(butAdd);
-      keypad.add(but[0]);     keypad.add(new JLabel()); keypad.add(butBinary); keypad.add(butEqual); 
+      keypad.add(but[0]);     keypad.add(butDecimal); keypad.add(butBinary); keypad.add(butEqual); 
 
       scientificKeys.add(butSquare); scientificKeys.add(butSquareRoot); scientificKeys.add(butOneDividedBy);
       scientificKeys.add(butxpowerofy); scientificKeys.add(butabs);
@@ -227,6 +229,7 @@ public class UI implements ActionListener {
       butrate.addActionListener(this);
       butabs.addActionListener(this);
       butBinary.addActionListener(this);
+      butDecimal.addActionListener(this);
       
       butEqual.addActionListener(this);
       butCancel.addActionListener(this);
@@ -247,6 +250,14 @@ public class UI implements ActionListener {
             text.replaceSelection(buttonValue[i]);
             return;
          }
+      }
+
+      if (source == butDecimal) {
+         // only add if the display doesn't already have one or if the whole display is selected
+         if (text.getSelectedText() != null || !text.getText().contains(".")) {
+            text.replaceSelection(".");
+         }
+      return;
       }
 
     
