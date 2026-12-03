@@ -173,6 +173,9 @@ public class Calculator {
             if (num != Math.floor(num)) {
                 throw new ArithmeticException("Cannot take factorial of a non-integer value"); 
             }
+            if (num > 170) {
+                throw new ArithmeticException("Cannot take factorial of a value greater than 170"); 
+            }
             double result = 1;
             for (int i = 1; i <= num; i++) {
                 result *= i;

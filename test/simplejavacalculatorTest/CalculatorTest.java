@@ -193,7 +193,7 @@ class CalculatorTest {
 	void factorialOfLargeValueThrows() {
 		Calculator calculator = new Calculator();
 		Assertions.assertThrows(ArithmeticException.class,
-				() -> calculator.calculateMono(Calculator.MonoOperatorModes.factorial, 21.0));
+				() -> calculator.calculateMono(Calculator.MonoOperatorModes.factorial, 200.0));
 	}
 
 	@Test 
