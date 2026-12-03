@@ -66,6 +66,12 @@ class CalculatorTest {
 		Calculator calculator = new Calculator();
 		Assertions.assertEquals(9.0, calculator.calculateMono(Calculator.MonoOperatorModes.square, 3.0));
 	}
+
+	@Test
+	void CalculateMonoCubeTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(27.0, calculator.calculateMono(Calculator.MonoOperatorModes.cube, 3.0));
+	}
 	
 	@Test
 	void CalculateMonoSquareRootTest() {

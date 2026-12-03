@@ -25,7 +25,7 @@ public class Calculator {
     }
 
     public enum MonoOperatorModes {
-        square, squareRoot, oneDividedBy, cos, sin, tan, log, rate, abs, ln, negate,
+        square, squareRoot, oneDividedBy, cos, sin, tan, log, rate, abs, ln, negate, cube,
     }
 
     private Double num1, num2;
@@ -110,6 +110,9 @@ public class Calculator {
     public Double calculateMono(MonoOperatorModes newMode, Double num) {
         if (newMode.equals(MonoOperatorModes.square)) {
             return num * num;
+        }
+        if (newMode.equals(MonoOperatorModes.cube)) {
+            return num * num * num;
         }
         if (newMode.equals(MonoOperatorModes.squareRoot)) {
             if (num < 0) {
