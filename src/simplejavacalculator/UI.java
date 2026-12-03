@@ -25,17 +25,23 @@ import java.awt.GridLayout;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.KeyEvent;
 
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JRootPane;
 import javax.swing.JTextField;
+import javax.swing.KeyStroke;
+import javax.swing.AbstractAction;
 
 import java.awt.Font;
 import java.awt.Dimension;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 
 import java.awt.Image;
@@ -267,6 +273,31 @@ public class UI implements ActionListener {
       frame.add(panel);
       frame.pack();
       frame.setVisible(true);
+
+      bindKey(KeyStroke.getKeyStroke('+'), "add", butAdd);
+      bindKey(KeyStroke.getKeyStroke('-'), "minus", butMinus);
+      bindKey(KeyStroke.getKeyStroke('*'), "multiply", butMultiply);
+      bindKey(KeyStroke.getKeyStroke('/'), "divide", butDivide);
+      bindKey(KeyStroke.getKeyStroke('='), "equal", butEqual);
+      bindKey(KeyStroke.getKeyStroke("."), "decimal", butDecimal);
+      bindKey(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "equal", butEqual);
+      bindKey(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "clear", butCancel);
+      
+      JRootPane root = frame.getRootPane();
+      root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+         .put(KeyStroke.getKeyStroke(KeyEvent.VK_BACK_SPACE, 0), "backspace");
+      root.getActionMap().put("backspace", new AbstractAction() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            if (text.getSelectedText() != null) {
+               return;
+            }
+            String current = text.getText();
+            if (!current.isEmpty()) {
+               text.setText(current.substring(0, current.length() - 1));
+            }
+         }
+      });
    }
 
 
@@ -449,7 +480,7 @@ public class UI implements ActionListener {
          public void mouseExited(MouseEvent e) {
             key.setBackground(background);
          }
-   });
+      });
    }
    
    public Double reader() {
@@ -467,5 +498,16 @@ public class UI implements ActionListener {
       } else {
          text.setText(Calculator.format(num));
       }
+   }
+
+   private void bindKey(KeyStroke stroke, String name, JButton button) {
+      JRootPane root = frame.getRootPane();
+      root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(stroke, name);
+      root.getActionMap().put(name, new AbstractAction() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            button.doClick();
+         }
+      });
    }
 }
